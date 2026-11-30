@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل نظام ترصّد العدوى</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Index: hero with the login shot, then the system map as a flow, roles, and the four journey pages. */
+  html { direction: rtl; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; padding-block: 56px 48px; }
+  .hero h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); font-weight: 700; margin-top: 8px; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+  .fact { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 12px 14px; }
+  .fact b { display: block; font-size: 1.25rem; color: var(--ink); }
+  .fact span { color: var(--muted); font-size: .88rem; }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 36px; } }
+
+  .sec { padding-block: 40px; border-top: 1px solid var(--line); }
+  .sec > h2 { font-size: 1.5rem; font-weight: 650; }
+  .sec > p { color: var(--ink-2); margin-top: 4px; }
+
+  /* the map */
+  .flow { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; position: relative; }
+  .flow li { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
+  .flow li:not(:last-child)::after { content: "←"; position: absolute; inset-inline-start: calc(100% + 5px); top: 50%; translate: 0 -50%; color: var(--brand); font-weight: 700; }
+  .who { display: inline-block; font-size: .78rem; font-weight: 600; padding: 1px 9px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-ink); }
+  .who.admin { background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); }
+  .flow b { display: block; margin-top: 8px; font-weight: 600; line-height: 1.4; }
+  .flow small { display: block; color: var(--muted); font-size: .85rem; margin-top: 4px; line-height: 1.55; }
+  .rail { margin-top: 18px; display: flex; align-items: center; gap: 10px; border: 1px dashed var(--brand); border-radius: 12px; padding: 10px 14px; color: var(--brand-ink); background: var(--brand-soft); font-size: .95rem; }
+  .rail svg { width: 18px; height: 18px; flex: none; stroke: currentColor; }
+  @media (max-width: 860px) {
+    .flow { grid-template-columns: 1fr; gap: 26px; }
+    .flow li:not(:last-child)::after { content: "↓"; inset-inline-start: 50%; top: calc(100% + 2px); translate: 50% 0; }
+  }
+
+  .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+  .role { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 16px 18px; }
+  .role h3 { font-size: 1.08rem; font-weight: 600; }
+  .role ul { margin: 8px 0 0; padding-inline-start: 18px; color: var(--ink-2); font-size: .95rem; }
+  @media (max-width: 760px) { .roles { grid-template-columns: 1fr; } }
+
+  .journeys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+  .j { display: grid; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); box-shadow: var(--shadow); color: var(--ink); }
+  .j:hover { text-decoration: none; border-color: var(--brand); }
+  .j img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top right; border-bottom: 1px solid var(--line); display: block; }
+  .j div { padding: 14px 18px 16px; }
+  .j b { font-size: 1.1rem; font-weight: 600; }
+  .j span { display: block; color: var(--muted); font-size: .92rem; }
+  @media (max-width: 640px) { .journeys { grid-template-columns: 1fr; } }
+  .foot { color: var(--muted); font-size: .88rem; padding-block: 24px 56px; border-top: 1px solid var(--line); }
+</style>
+</head><body>
+
+<header class="bar"><div class="bar-in"><a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z"/></svg></span><span>ترصّد العدوى · مستشفى بيت جالا</span></a><nav class="nav" aria-label="صفحات الدليل"><a href="index.html" aria-current="page">الخريطة</a><a href="nurse.html">رحلة الممرض/ة</a><a href="admin.html">المتابعة والتصحيح</a><a href="reports.html">التقارير والطباعة</a><a href="security.html">الحماية والإدارة</a></nav></div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">قسم مكافحة العدوى · مستشفى بيت جالا</div>
+      <h1>نظام ترصّد العدوى</h1>
+      <p class="lead">بديل ملف Excel: كل حالة تُسجَّل مرة واحدة، باسم من أدخلها، ولا تُعدَّل بعد الحفظ.</p>
+      <div class="facts">
+        <div class="fact"><b class="num">5</b><span>سجلات ترصّد</span></div>
+        <div class="fact"><b class="num">2</b><span>نموذجان رسميان IPC للطباعة</span></div>
+        <div class="fact"><b>بلا إنترنت</b><span>جهاز واحد، ثم شبكة المستشفى</span></div>
+      </div>
+    </div>
+    <button class="shot" type="button" aria-label="تكبير: لوحة المتابعة"><img src="img/dashboard.webp" alt="لوحة المتابعة"></button>
+  </section>
+
+  <section class="sec" aria-labelledby="map-h">
+    <h2 id="map-h">خريطة النظام</h2>
+    <p>رحلة أي سجل من إدخاله حتى التقرير.</p>
+    <ol class="flow">
+      <li><span class="who">الممرض/ة</span><b>يدخل بحسابه</b><small>حساب شخصي لكل ممرض/ة</small></li>
+      <li><span class="who">الممرض/ة</span><b>يسجّل الحالة</b><small>عمليات، قسطرة، سقوط، وخز، أمراض سارية</small></li>
+      <li><span class="who">النظام</span><b>يحفظ ويقفل</b><small>لا تعديل ولا حذف بعد الحفظ</small></li>
+      <li><span class="who admin">المدير</span><b>يصحّح عند الطلب</b><small>نسخة جديدة مع السبب، والقديمة باقية</small></li>
+      <li><span class="who admin">المدير</span><b>يتابع ويطبع</b><small>لوحة، تقارير، نماذج رسمية</small></li>
+    </ol>
+    <div class="rail"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>سجل التدقيق يسجّل كل خطوة: من فعلها، ومتى، وعلى أي سجل.</span></div>
+  </section>
+
+  <section class="sec" aria-labelledby="roles-h">
+    <h2 id="roles-h">من يستخدم النظام</h2>
+    <div class="roles">
+      <div class="role"><h3>الممرض/ة</h3><ul><li>يُدخل السجلات</li><li>يرى سجلاته فقط</li><li>يطلب التصحيح</li></ul></div>
+      <div class="role"><h3>رئيس/ة القسم</h3><ul><li>يرى سجلات قسمه</li><li>يرى تقارير قسمه</li></ul></div>
+      <div class="role"><h3>مدير النظام</h3><ul><li>يرى كل الأقسام</li><li>يصحّح ويلغي مع ذكر السبب</li><li>يدير المستخدمين والنسخ الاحتياطي</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="j-h">
+    <h2 id="j-h">الصفحات بالتفصيل</h2>
+    <div class="journeys">
+      <a class="j" href="nurse.html"><img src="img/nurse-home.webp" alt=""><div><b>رحلة الممرض/ة</b><span>من الدخول حتى حفظ السجل وطلب التصحيح</span></div></a>
+      <a class="j" href="admin.html"><img src="img/correct-form.webp" alt=""><div><b>المتابعة والتصحيح</b><span>لوحة المتابعة، الطلبات، والتصحيح بنسخ</span></div></a>
+      <a class="j" href="reports.html"><img src="img/reports.webp" alt=""><div><b>التقارير والطباعة</b><span>تقارير Word وPDF، ونماذج IPC الرسمية</span></div></a>
+      <a class="j" href="security.html"><img src="img/audit.webp" alt=""><div><b>الحماية والإدارة</b><span>سجل التدقيق، المستخدمون، الاستيراد من Excel</span></div></a>
+    </div>
+  </section>
+
+  <p class="foot">الصور من النسخة الحالية ببيانات تجريبية فقط. اضغط على أي صورة لتكبيرها.</p>
+</main>
+<script src="app.js"></script>
+</body></html>
