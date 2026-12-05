@@ -48,12 +48,14 @@
   .j div { padding: 14px 18px 16px; }
   .j b { font-size: 1.1rem; font-weight: 600; }
   .j span { display: block; color: var(--muted); font-size: .92rem; }
-  @media (max-width: 640px) { .journeys { grid-template-columns: 1fr; } }
+  .journeys .j:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .journeys .j:last-child:nth-child(odd) img { aspect-ratio: 32 / 9; }
+  @media (max-width: 640px) { .journeys { grid-template-columns: 1fr; } .journeys .j:last-child:nth-child(odd) img { aspect-ratio: 16 / 9; } }
   .foot { color: var(--muted); font-size: .88rem; padding-block: 24px 56px; border-top: 1px solid var(--line); }
 </style>
 </head><body>
 
-<header class="bar"><div class="bar-in"><a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z"/></svg></span><span>ترصّد العدوى · مستشفى بيت جالا</span></a><nav class="nav" aria-label="صفحات الدليل"><a href="index.html" aria-current="page">الخريطة</a><a href="nurse.html">رحلة الممرض/ة</a><a href="admin.html">المتابعة والتصحيح</a><a href="reports.html">التقارير والطباعة</a><a href="security.html">الحماية والإدارة</a></nav></div></header>
+<header class="bar"><div class="bar-in"><a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z"/></svg></span><span>ترصّد العدوى · مستشفى بيت جالا</span></a><nav class="nav" aria-label="صفحات الدليل"><a href="index.html" aria-current="page">الخريطة</a><a href="nurse.html">رحلة الممرض/ة</a><a href="admin.html">المتابعة والتصحيح</a><a href="reports.html">التقارير والطباعة</a><a href="library.html">السياسات والنماذج</a><a href="security.html">الحماية والإدارة</a></nav></div></header>
 
 <main class="wrap">
   <section class="hero">
@@ -86,9 +88,9 @@
   <section class="sec" aria-labelledby="roles-h">
     <h2 id="roles-h">من يستخدم النظام</h2>
     <div class="roles">
-      <div class="role"><h3>الممرض/ة</h3><ul><li>يُدخل السجلات</li><li>يرى سجلاته فقط</li><li>يطلب التصحيح</li></ul></div>
-      <div class="role"><h3>رئيس/ة القسم</h3><ul><li>يُدخل السجلات</li><li>يرى سجلات قسمه</li><li>يرى تقارير قسمه</li></ul></div>
-      <div class="role"><h3>مدير النظام</h3><ul><li>يرى كل الأقسام</li><li>يصحّح ويلغي مع ذكر السبب</li><li>يستورد ملف Excel القديم</li><li>يدير المستخدمين والنسخ الاحتياطي</li></ul></div>
+      <div class="role"><h3>الممرض/ة</h3><ul><li>يُدخل السجلات</li><li>يرى سجلاته فقط</li><li>يطلب التصحيح</li><li>يقرأ السياسات ويؤكد قراءتها</li></ul></div>
+      <div class="role"><h3>رئيس/ة القسم</h3><ul><li>يُدخل السجلات</li><li>يرى سجلات قسمه</li><li>يرى تقارير قسمه</li><li>يتابع قراءة قسمه للسياسات</li></ul></div>
+      <div class="role"><h3>مدير النظام</h3><ul><li>يرى كل الأقسام</li><li>يصحّح ويلغي مع ذكر السبب</li><li>يستورد ملف Excel القديم</li><li>ينشر السياسات ويتابع من قرأها</li><li>يدير المستخدمين والنسخ الاحتياطي</li></ul></div>
     </div>
   </section>
 
@@ -98,6 +100,7 @@
       <a class="j" href="nurse.html"><img src="img/nurse-home.webp" alt=""><div><b>رحلة الممرض/ة</b><span>من الدخول حتى حفظ السجل وطلب التصحيح</span></div></a>
       <a class="j" href="admin.html"><img src="img/correct-form.webp" alt=""><div><b>المتابعة والتصحيح</b><span>لوحة المتابعة، الطلبات، والتصحيح بنسخ</span></div></a>
       <a class="j" href="reports.html"><img src="img/reports.webp" alt=""><div><b>التقارير والطباعة</b><span>تقارير Word وPDF، ونماذج IPC الرسمية</span></div></a>
+      <a class="j" href="library.html"><img src="img/lib-nurse-list.webp" alt=""><div><b>السياسات والنماذج</b><span>قراءة السياسات وتأكيدها، ومتابعة من قرأ</span></div></a>
       <a class="j" href="security.html"><img src="img/audit.webp" alt=""><div><b>الحماية والإدارة</b><span>سجل التدقيق، المستخدمون، الاستيراد من Excel</span></div></a>
     </div>
   </section>
