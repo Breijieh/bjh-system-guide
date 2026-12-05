@@ -3,13 +3,13 @@
 <title>دليل نظام ترصّد العدوى</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
   /* Index: hero with the login shot, then the system map as a flow, roles, and the four journey pages. */
   html { direction: rtl; }
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; padding-block: 56px 48px; }
-  .hero h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); font-weight: 700; margin-top: 8px; }
+  .hero h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); font-weight: 600; margin-top: 8px; }
   .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
   .fact { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 12px 14px; }
   .fact b { display: block; font-size: 1.25rem; color: var(--ink); }
@@ -23,7 +23,7 @@
   /* the map */
   .flow { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; position: relative; }
   .flow li { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
-  .flow li:not(:last-child)::after { content: "←"; position: absolute; inset-inline-start: calc(100% + 5px); top: 50%; translate: 0 -50%; color: var(--brand); font-weight: 700; }
+  .flow li:not(:last-child)::after { content: "←"; position: absolute; inset-inline-start: calc(100% + 5px); top: 50%; translate: 0 -50%; color: var(--brand); font-weight: 600; }
   .who { display: inline-block; font-size: .78rem; font-weight: 600; padding: 1px 9px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-ink); }
   .who.admin { background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); }
   .flow b { display: block; margin-top: 8px; font-weight: 600; line-height: 1.4; }
@@ -55,7 +55,7 @@
 </style>
 </head><body>
 
-<header class="bar"><div class="bar-in"><a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z"/></svg></span><span>ترصّد العدوى · مستشفى بيت جالا</span></a><nav class="nav" aria-label="صفحات الدليل"><a href="index.html" aria-current="page">الخريطة</a><a href="nurse.html">رحلة الممرض/ة</a><a href="admin.html">المتابعة والتصحيح</a><a href="reports.html">التقارير والطباعة</a><a href="library.html">السياسات والنماذج</a><a href="security.html">الحماية والإدارة</a></nav></div></header>
+<header class="bar"><div class="bar-in"><a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z"/></svg></span><span>ترصّد العدوى</span></a><nav class="nav" aria-label="صفحات الدليل"><a href="index.html" aria-current="page">الخريطة</a><a href="nurse.html">رحلة الممرض/ة</a><a href="admin.html">المتابعة والتصحيح</a><a href="reports.html">التقارير والطباعة</a><a href="library.html">السياسات والنماذج</a><a href="security.html">الحماية والإدارة</a></nav></div></header>
 
 <main class="wrap">
   <section class="hero">
